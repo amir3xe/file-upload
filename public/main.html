@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="fr">
+
+<body>
+    <form id="upform" action="/api/uploads" method="post" enctype="multipart/form-data">
+        <input type="file" id="fileinput" name="file" required />
+        <button type="submit">Upload</button>
+    </form>
+
+    <script>
+        const allowedExt = ['.jpg', '.jpeg', '.png'];
+
+        function hasAllowedExt(filename) {
+            if (!filename) return false;
+            const lower = filename.toLowerCase();
+            return allowedExt.some(ext => lower.endsWith(ext));
+        }
+        function hasDoubleExt(filename) {
+            if (!filename) return false;
+            return filename.split('.').length > 2;
+        }
+
+        document.getElementById('upform').addEventListener('submit', function (e) {
+            const f = document.getElementById('fileinput').files[0];
+            if (!f) {
+                alert('Choisis un fichier.');
+                e.preventDefault();
+                return;
+            }
+
+            if (!hasAllowedExt(f.name)) {
+                alert("Extension non autorisée (.jpg, .jpeg, .png uniquement).");
+                e.preventDefault();
+                return;
+            }
+            if (hasDoubleExt(f.name)) {
+                alert("Double-extension interdite");
+                e.preventDefault();
+                return;
+            }
+        });
+    </script>
+</body>
+
+</html>
